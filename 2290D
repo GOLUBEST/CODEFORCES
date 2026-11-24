@@ -1,0 +1,50 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int ti;
+    cin >> ti;
+
+    while (ti--) {
+        int n;
+        cin >> n;
+
+        string s;
+        cin >> s;
+
+        int ans = 0;
+
+        while (true) {
+            char mx = 'a';
+
+            // Find the largest character in mismatched pairs
+            for (int i = 0; i < n / 2; i++) {
+                if (s[i] != s[n - 1 - i]) {
+                    mx = max(mx, max(s[i], s[n - 1 - i]));
+                }
+            }
+
+            // No mismatches: the string is a palindrome
+            if (mx == 'a') {
+                break;
+            }
+
+            // Decrease all occurrences of the selected character
+            for (char &ch : s) {
+                if (ch == mx) {
+                    ch--;
+                }
+            }
+
+            ans++;
+        }
+
+        cout << ans << endl;
+    }
+
+    return 0;
+}
