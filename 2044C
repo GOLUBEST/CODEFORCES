@@ -1,0 +1,24 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        long long n, a, b, c;
+        cin >> n >> a >> b >> c;
+
+        long long row1 = min(n, a);
+        long long row2 = min(n, b);
+
+        long long remaining = 2 * n - row1 - row2;
+
+        long long ans = row1 + row2 + min(c, remaining);
+
+        cout << ans << endl;
+    }
+
+    return 0;
+}
