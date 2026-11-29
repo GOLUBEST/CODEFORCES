@@ -1,3 +1,4 @@
+
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -5,21 +6,31 @@ int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
 
-    int t;
-    if (!(cin >> t)) return 0;
-    while (t--) {
+    int ti;
+    cin >> ti;
+
+    while (ti--) {
         int n, m;
         cin >> n >> m;
-        int sum = 0, x = 0;
-        for (int i = 0; i < n; ++i) {
+
+        long long sum = 0;
+        int ans = 0;
+        bool canTake = true;
+
+        for (int i = 0; i < n; i++) {
             string s;
             cin >> s;
-            if (sum + (int)s.size() <= m) {
-                sum += (int)s.size();
-                ++x;
+
+            if (canTake && sum + s.size() <= m) {
+                sum += s.size();
+                ans++;
+            } else {
+                canTake = false;
             }
         }
-        cout << x << "\n";
+
+        cout << ans << endl;
     }
+
     return 0;
 }
