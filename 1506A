@@ -1,0 +1,22 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        long long n, m, x;
+        cin >> n >> m >> x;
+
+        long long r = (x - 1) % n;
+        long long c = (x - 1) / n;
+
+        long long ans = r * m + c + 1;
+
+        cout << ans << endl;
+    }
+
+    return 0;
+}
