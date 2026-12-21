@@ -1,0 +1,32 @@
+
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    int t;
+    cin >> t;
+
+    while (t--) {
+        int n, x;
+        cin >> n >> x;
+
+        long long sum = 0, gain = 0;
+        int mx = 0;
+
+        for (int i = 0; i < n; i++) {
+            int a;
+            cin >> a;
+
+            mx = max(mx, a);
+            sum += mx;
+
+            gain += max(0, x - mx);
+
+            long long ans = sum + max(1LL * x + gain, 1LL * mx);
+
+            cout << ans << (i == n - 1 ? '\n' : ' ');
+        }
+    }
+
+    return 0;
+}
