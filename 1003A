@@ -25,8 +25,6 @@ int main() {
             b = a[i];
         }
     }
-    
     cout << max(max_cnt, cnt) << endl;
-    
     return 0;
 }
